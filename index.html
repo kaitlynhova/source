@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e6df">
+  <meta name="description" content="The Source brings reporting into one verified thread, with credit for every source. Free to read. Join the waitlist for the 2027 launch.">
+  <title>The Source — You deserve the whole story.</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="spreads.css">
+  <script src="theme.js"></script>
+  <script src="waitlist.js" defer></script>
+  <script src="brand.js" defer></script>
+  <script src="explainer.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead cover-paper">
+    <div class="page-width masthead-inner">
+      <div class="masthead-signature">
+        <a class="wordmark" href="#top" aria-label="The Source, back to top">
+          <span class="wordmark-the">The</span><span>Source</span>
+        </a>
+        <span class="launch-date">Launching <span>2027</span></span>
+      </div>
+      <nav aria-label="Main navigation">
+        <a class="nav-section" href="#how">How it works</a>
+        <a class="nav-section" href="#principles">Our principles</a>
+      </nav>
+      <a class="nav-waitlist" href="#join">Join the waitlist <span aria-hidden="true">↓</span></a>
+      <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 1.8a8.2 8.2 0 0 1 0 16.4z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="cover cover-paper" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="section-kicker">Independent, nonprofit journalism</p>
+          <h1 id="cover-title"><span>You deserve</span> <span>the whole</span> <span>story.</span></h1>
+          <p class="deck">Real reporting, every source verified and credited, free to read.</p>
+          <a class="button button-ink" href="#join"><span class="live-dot" aria-hidden="true"></span>Join the waitlist</a>
+        </div>
+        <figure class="cover-portrait">
+          <picture class="dispatch-page">
+            <source media="(max-width: 45.999rem)" srcset="assets/art/vale-detail-small.webp 600w, assets/art/vale-detail.webp 1068w" sizes="100vw" width="1068" height="801">
+            <source media="(min-width: 46rem)" srcset="assets/art/vale-front-extended.webp" width="1964" height="801">
+            <img src="assets/art/vale-front.webp" srcset="assets/art/vale-front-small.webp 1200w, assets/art/vale-front.webp 1964w" sizes="100vw" width="1964" height="801" fetchpriority="high" alt="A tear splits June’s face between a shout under red marker horns and a laugh under a yellow halo. A strip of paper hides her eyes. Through a lower rip, her index finger points to the right.">
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <section id="sources" class="press-section" aria-labelledby="sources-title">
+      <div class="section-kicker">Inside a news thread</div>
+      <div class="spread-heading">
+        <h2 id="sources-title">Keeping up takes work. We bring it together.</h2>
+        <p>Following a story can mean chasing updates across articles, reports, and feeds. The Source brings them together in one place, so you can see the full story and where each piece came from.</p>
+      </div>
+      <figure class="network">
+        <div class="network-map">
+          <svg class="network-wires" aria-hidden="true"></svg>
+          <dl class="source-key">
+            <div><dt>Local newsroom</dt><dd>First report</dd></div>
+            <div><dt>Wire service</dt><dd>Confirmation</dd></div>
+            <div><dt>Eyewitness video</dt><dd>Footage</dd></div>
+            <div><dt>Public radio</dt><dd>Interviews</dd></div>
+            <div><dt>Court records</dt><dd>Filings</dd></div>
+            <div><dt>Statehouse desk</dt><dd>Official response</dd></div>
+            <div><dt>Data team</dt><dd>The numbers</dd></div>
+          </dl>
+          <div class="thread-output" aria-hidden="true">
+            <span class="hub"></span>
+            <div class="thread-track"></div>
+            <span class="thread-label">Single news thread</span>
+          </div>
+        </div>
+        <figcaption>
+          <span class="network-readout">Seven sources contribute to a single news thread.</span>
+          <button class="press-control network-play" type="button" hidden>Play animation</button>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="how" class="process" aria-labelledby="process-title">
+      <div class="section-kicker">How it works</div>
+      <div class="spread-heading">
+        <h2 id="process-title">Follow the thread.</h2>
+        <p>Follow an example about Atlanta transit, from a reader’s first question to the evidence behind a single line.</p>
+      </div>
+      <div class="thread-stage">
+        <svg class="process-thread" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="process-route" pathLength="1"></path>
+            <path id="question-handoff"></path>
+            <path id="story-handoff"></path>
+            <path id="source-handoff"></path>
+            <mask id="process-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
+              <use class="thread-reveal" href="#process-route"></use>
+            </mask>
+          </defs>
+          <g mask="url(#process-reveal)">
+            <use class="thread-ink" href="#process-route"></use>
+            <g class="thread-lettering" text-anchor="middle">
+              <text dy=".32em"><textPath href="#question-handoff" startOffset="50%">What happened in Atlanta today?</textPath></text>
+              <text dy=".32em"><textPath href="#story-handoff" startOffset="50%">City council transit vote</textPath></text>
+              <text dy=".32em"><textPath href="#source-handoff" startOffset="50%">What’s verified?</textPath></text>
+            </g>
+          </g>
+        </svg>
+        <ol class="walkthrough">
+          <li class="proof-step">
+            <div class="step-copy"><span class="step-number" aria-hidden="true">01</span><h3>Ask a question.</h3>
+              <p>Ask the way you would in conversation. You can also bring a link to a story you’re already reading.</p></div>
+            <figure class="proof-panel ask-proof">
+              <figcaption>Reader questions</figcaption>
+              <div class="query-slip"><span>Why is the bridge closed?</span></div>
+              <div class="query-slip"><span>Who called the council vote?</span></div>
+              <div class="query-slip"><span>What happened in Atlanta today?</span></div>
+            </figure>
+          </li>
+          <li class="proof-step">
+            <div class="step-copy"><span class="step-number" aria-hidden="true">02</span><h3>Narrow it down.</h3>
+              <p>One question might lead to several stories. A short follow-up gets you to the one you meant.</p></div>
+            <figure class="proof-panel narrow-proof">
+              <figcaption>Which Atlanta story?</figcaption>
+              <ul class="choice-list"><li>Storm damage in Midtown</li><li class="chosen">City council transit vote</li><li>Braves trade deadline</li></ul>
+            </figure>
+          </li>
+          <li class="proof-step">
+            <div class="step-copy"><span class="step-number" aria-hidden="true">03</span><h3>Read the thread.</h3>
+              <p>Get the verified summary in a minute. Every line credits the outlets and evidence behind it. Pin a search or set an alert to follow the story.</p></div>
+            <figure class="proof-panel read-proof">
+              <figcaption>Example thread · Transit vote</figcaption>
+              <dl class="read-lines">
+                <div><dt>What happened</dt><dd>Local newsroom · Wire service</dd></div>
+                <div><dt>Who reported it</dt><dd>Wire service · Public radio</dd></div>
+                <div><dt>What’s verified</dt><dd>Local newsroom · Court records</dd></div>
+                <div><dt>What’s still open</dt><dd>Public radio · Data desk</dd></div>
+              </dl>
+            </figure>
+          </li>
+          <li class="proof-step">
+            <div class="step-copy"><span class="step-number" aria-hidden="true">04</span><h3>Pull any thread.</h3>
+              <p>Open a line to see who reported it first, what confirmed it, and how the account changed. Earlier versions stay on the record.</p></div>
+            <figure class="proof-panel pull-proof">
+              <figcaption>Example source history</figcaption>
+              <details class="evidence" open>
+                <summary>What’s verified</summary>
+                <ol class="history"><li><time>07:12</time><span>Local newsroom</span><small>First report</small></li>
+                  <li><time>08:40</time><span>Wire service</span><small>Confirmed</small></li>
+                  <li><time>09:05</time><span>Court records</span><small>Filing added</small></li></ol>
+                <p class="revisions">Two revisions · Full history retained</p>
+              </details>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="principles" class="principles" aria-labelledby="principles-title">
+      <div class="principles-layout" id="believe">
+        <div class="principles-heading">
+          <div class="section-kicker">Our principles</div>
+          <h2 id="principles-title">Credit where<br> it’s due.</h2>
+          <img class="principles-scrap" src="assets/art/pressroom.webp" srcset="assets/art/pressroom-small.webp 480w, assets/art/pressroom.webp 960w" sizes="(max-width: 46rem) min(79vw, 28rem), min(42vw, 35rem)" alt="A halftone clipping of newspapers coming off a rotary press." fetchpriority="low" width="960" height="535">
+        </div>
+        <div class="principles-copy">
+          <article>
+            <h3>Original reporting gets the byline.</h3>
+            <p>Every line names and links to the reporters, outlets, and sources behind it.</p>
+          </article>
+          <article>
+            <h3>Corrections stay on the record.</h3>
+            <p>Each thread keeps its full edit history, including what changed and when.</p>
+          </article>
+          <article>
+            <h3>You can push back.</h3>
+            <p>Flag a claim or point us to a source we missed. Readers can challenge the record.</p>
+          </article>
+          <article>
+            <h3>Readers can see the evidence.</h3>
+            <p>The Source is a nonprofit. We keep editorial decisions independent and show where each fact came from.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="join" aria-labelledby="join-title">
+      <div class="join-intro">
+        <div class="section-kicker">Launching 2027</div>
+        <h2 id="join-title">Join the waitlist<span class="live-period"><span class="visually-hidden">.</span><span class="live-dot" aria-hidden="true"></span></span></h2>
+        <p>The Source is free to read. Leave your email and we’ll let you know when the first threads go live.</p>
+      </div>
+      <div class="signup">
+        <form name="waitlist" method="post" action="/" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="join-title">
+          <input type="hidden" name="form-name" value="waitlist">
+          <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <label class="email-label" for="email">Your email</label>
+          <div class="fields">
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Enter your email" required>
+            <button type="submit">Send <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"></path></svg></button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+          <p class="live-signup" hidden><a href="https://sourcehub.news/#join">Join on sourcehub.news</a></p>
+        </form>
+        <noscript><p>You can also <a href="https://sourcehub.news/#join">join on sourcehub.news</a>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-meta">
+      <span class="foot-credit">© 2026 The Source · Free to read · Launching 2027</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="mailto:hello@thesource.news?subject=Getting%20involved%20with%20The%20Source">Get involved</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+    <div class="footer-scene">
+      <a class="footer-wordmark" href="#top" aria-label="The Source, back to top">
+        <img class="logo-ink" src="assets/brand/the-source-wordmark-ink.svg" width="6383" height="2161" loading="lazy" alt="">
+        <img class="logo-paper" src="assets/brand/the-source-wordmark-paper.svg" width="6383" height="2161" loading="lazy" alt="">
+      </a>
+      <div class="footer-clippings" aria-hidden="true">
+        <img class="clip-interview" src="assets/art/footer-interview.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <img class="clip-notes" src="assets/art/footer-notes.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+        <img class="clip-camera" src="assets/art/footer-camera.webp" width="1008" height="612" loading="lazy" decoding="async" alt="">
+        <img class="clip-proof" src="assets/art/footer-proof.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9e6df">
+  <meta name="description" content="Logos, colors, and typography for The Source. Download the wordmark and mark for light and dark backgrounds.">
+  <title>Brand — The Source</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spectral-regular-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
+  <script src="theme.js"></script>
+  <script src="brand.js" defer></script>
+</head>
+<body id="top" class="brand-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="page-width masthead-inner">
+      <div class="masthead-signature">
+        <a class="wordmark" href="index.html" aria-label="The Source, home">
+          <span class="wordmark-the">The</span><span>Source</span>
+        </a>
+        <span class="launch-date">Launching <span>2027</span></span>
+      </div>
+      <nav aria-label="Brand sections">
+        <a class="nav-section" href="#logos">Logos</a>
+        <a class="nav-section" href="#colors">Colors</a>
+        <a class="nav-section" href="#typography">Typography</a>
+      </nav>
+      <a class="nav-waitlist" href="index.html#join">Join the waitlist <span aria-hidden="true">↓</span></a>
+      <button class="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8.2"></circle><path d="M10 1.8a8.2 8.2 0 0 1 0 16.4z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="brand-intro" aria-labelledby="brand-title">
+      <p class="section-kicker">Brand kit</p>
+      <h1 id="brand-title">Use our name well.</h1>
+      <p class="deck">Logos, colors, and type for writing about The Source. Please don’t redraw, recolor, or stretch the logos.</p>
+      <a class="button button-ink" href="assets/brand/the-source-logos.zip" download>Download all logos (.zip)</a>
+    </section>
+
+    <section id="logos" aria-labelledby="logos-title">
+      <div class="section-kicker">Logos</div>
+      <div class="spread-heading">
+        <h2 id="logos-title">Wordmark and mark.</h2>
+        <p>Use the ink versions on light backgrounds and the paper versions on dark ones. Keep clear space around each logo equal to the height of “The”.</p>
+      </div>
+      <ul class="logo-grid">
+        <li>
+          <figure>
+            <div class="logo-stage on-paper"><img src="assets/brand/the-source-wordmark-ink.svg" alt="The Source wordmark in ink" width="6383" height="2161"></div>
+            <figcaption><strong>Wordmark · Ink</strong><span>For light backgrounds</span>
+              <span class="downloads"><a href="assets/brand/the-source-wordmark-ink.svg" download>SVG</a><a href="assets/brand/the-source-wordmark-ink.png" download>PNG</a></span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="logo-stage on-ink"><img src="assets/brand/the-source-wordmark-paper.svg" alt="The Source wordmark in paper" width="6383" height="2161"></div>
+            <figcaption><strong>Wordmark · Paper</strong><span>For dark backgrounds</span>
+              <span class="downloads"><a href="assets/brand/the-source-wordmark-paper.svg" download>SVG</a><a href="assets/brand/the-source-wordmark-paper.png" download>PNG</a></span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="logo-stage on-paper"><img class="mark" src="assets/brand/the-source-mark-ink.svg" alt="The Source mark, a paper S on an ink square" width="2048" height="2048"></div>
+            <figcaption><strong>Mark · Ink</strong><span>For light backgrounds</span>
+              <span class="downloads"><a href="assets/brand/the-source-mark-ink.svg" download>SVG</a><a href="assets/brand/the-source-mark-ink.png" download>PNG</a></span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="logo-stage on-ink"><img class="mark" src="assets/brand/the-source-mark-paper.svg" alt="The Source mark, an ink S on a paper square" width="2048" height="2048"></div>
+            <figcaption><strong>Mark · Paper</strong><span>For dark backgrounds</span>
+              <span class="downloads"><a href="assets/brand/the-source-mark-paper.svg" download>SVG</a><a href="assets/brand/the-source-mark-paper.png" download>PNG</a></span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </section>
+
+    <section id="colors" aria-labelledby="colors-title">
+      <div class="section-kicker">Colors</div>
+      <div class="spread-heading">
+        <h2 id="colors-title">Paper and ink.</h2>
+        <p>The palette is newsprint: warm off-whites and near-blacks, with no accent color. Select a swatch to copy its hex value.</p>
+      </div>
+      <h3 class="palette-name">Day edition</h3>
+      <ul class="swatches">
+        <li><button type="button" data-hex="#e9e6df" style="--chip: #e9e6df; --chip-ink: #1b1b19"><b>Paper</b><code>#E9E6DF</code><span>Page background</span></button></li>
+        <li><button type="button" data-hex="#ffffff" style="--chip: #ffffff; --chip-ink: #1b1b19"><b>Sheet</b><code>#FFFFFF</code><span>Alternate sections</span></button></li>
+        <li><button type="button" data-hex="#1b1b19" style="--chip: #1b1b19; --chip-ink: #ecebe5"><b>Ink</b><code>#1B1B19</code><span>Type, buttons, logo</span></button></li>
+        <li><button type="button" data-hex="#42423e" style="--chip: #42423e; --chip-ink: #ecebe5"><b>Graphite</b><code>#42423E</code><span>Hover, rules</span></button></li>
+      </ul>
+      <h3 class="palette-name">Night edition</h3>
+      <ul class="swatches">
+        <li><button type="button" data-hex="#1c1c1a" style="--chip: #1c1c1a; --chip-ink: #ecebe5"><b>Night paper</b><code>#1C1C1A</code><span>Page background</span></button></li>
+        <li><button type="button" data-hex="#121211" style="--chip: #121211; --chip-ink: #ecebe5"><b>Night sheet</b><code>#121211</code><span>Alternate sections</span></button></li>
+        <li><button type="button" data-hex="#ecebe5" style="--chip: #ecebe5; --chip-ink: #1b1b19"><b>Night ink</b><code>#ECEBE5</code><span>Type, buttons, logo</span></button></li>
+        <li><button type="button" data-hex="#b5b3ac" style="--chip: #b5b3ac; --chip-ink: #1b1b19"><b>Night graphite</b><code>#B5B3AC</code><span>Hover, rules</span></button></li>
+      </ul>
+      <p class="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="typography" aria-labelledby="typography-title">
+      <div class="section-kicker">Typography</div>
+      <div class="spread-heading">
+        <h2 id="typography-title">Four voices.</h2>
+        <p>A condensed display face for headlines, a text serif for reading, and two system faces for labels and controls.</p>
+      </div>
+      <ul class="type-list">
+        <li>
+          <p class="specimen specimen-display">You deserve the whole story.</p>
+          <dl><dt>Anton</dt><dd>Headlines and the wordmark</dd>
+            <dt>Setting</dt><dd>Regular 400, uppercase, tracking −0.035em to −0.043em, line height 0.98 to 1.12</dd>
+            <dt>License</dt><dd><a href="assets/fonts/Anton-LICENSE.txt">SIL Open Font License 1.1</a></dd></dl>
+        </li>
+        <li>
+          <p class="specimen specimen-serif">Real reporting, every source verified and credited, <i>free to read.</i></p>
+          <dl><dt>Spectral</dt><dd>Body copy, decks, navigation, quotes</dd>
+            <dt>Setting</dt><dd>Regular 400 and italic, line height 1.33 to 1.5, tracking up to −0.018em on decks</dd>
+            <dt>License</dt><dd><a href="assets/fonts/Spectral-LICENSE.txt">SIL Open Font License 1.1</a></dd></dl>
+        </li>
+        <li>
+          <p class="specimen specimen-mono">Independent, nonprofit journalism</p>
+          <dl><dt>Courier New</dt><dd>Kickers, datelines, captions</dd>
+            <dt>Setting</dt><dd>Bold 700, uppercase, 0.68 to 0.78rem, tracking 0.065em to 0.085em</dd>
+            <dt>License</dt><dd>System font</dd></dl>
+        </li>
+        <li>
+          <p class="specimen specimen-sans">Join the waitlist</p>
+          <dl><dt>Arial</dt><dd>Buttons, form labels, controls</dd>
+            <dt>Setting</dt><dd>Bold 700 or semibold 600, 0.87 to 1.05rem, line height 1.25</dd>
+            <dt>License</dt><dd>System font</dd></dl>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-meta">
+      <span class="foot-credit">© 2026 The Source · Free to read · Launching 2027</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="index.html">Back to the front page</a>
+      </nav>
+    </div>
+    <div class="footer-scene">
+      <a class="footer-wordmark" href="index.html" aria-label="The Source, home">
+        <img class="logo-ink" src="assets/brand/the-source-wordmark-ink.svg" width="6383" height="2161" loading="lazy" alt="">
+        <img class="logo-paper" src="assets/brand/the-source-wordmark-paper.svg" width="6383" height="2161" loading="lazy" alt="">
+      </a>
+      <div class="footer-clippings" aria-hidden="true">
+        <img class="clip-interview" src="assets/art/footer-interview.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+        <img class="clip-notes" src="assets/art/footer-notes.webp" width="720" height="720" loading="lazy" decoding="async" alt="">
+        <img class="clip-camera" src="assets/art/footer-camera.webp" width="1008" height="612" loading="lazy" decoding="async" alt="">
+        <img class="clip-proof" src="assets/art/footer-proof.webp" width="960" height="640" loading="lazy" decoding="async" alt="">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
