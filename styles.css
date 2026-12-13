@@ -128,7 +128,7 @@ section[id] { scroll-margin-top: 1.25rem; }
 }
 .skip {
   position: fixed;
-  z-index: 10;
+  z-index: 30;
   inset: .75rem auto auto .75rem;
   padding: .75rem 1rem;
   color: var(--on-ink);
@@ -581,4 +581,137 @@ form[data-complete] .form-status { margin: 0; font: italic 1.65rem/1.4 var(--ser
 @media (max-width: 22rem) {
   .masthead-signature { flex-direction: column; align-items: start; gap: .3rem; }
   .launch-date span { display: inline; }
+}
+
+/* Floating masthead (home page). Flat over the cover at the top of the page; once the reader
+   scrolls, or on phones, it becomes a fixed pill. On phones the pill opens into the menu. */
+.masthead-float {
+  --pill-gap: clamp(.6rem, 1.6vw, 1rem);
+  --pill-pad: 1.25rem;
+  --pill-ease: .45s cubic-bezier(.2, .7, .2, 1);
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  margin: 0;
+  padding-top: 0;
+  background: transparent;
+  pointer-events: none;
+  transition: padding-top var(--pill-ease);
+}
+.masthead-float .masthead-inner {
+  pointer-events: auto;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition: width var(--pill-ease), min-height var(--pill-ease), padding var(--pill-ease),
+    border-radius var(--pill-ease), background-color var(--pill-ease), border-color var(--pill-ease),
+    box-shadow var(--pill-ease);
+}
+.masthead-float .wordmark { transition: font-size var(--pill-ease); }
+.masthead-float.is-pill { padding-top: var(--pill-gap); }
+.masthead-float.is-pill .masthead-inner {
+  width: min(calc(100% - 2 * var(--page-inset) + 2 * var(--pill-pad)), calc(100% - 2 * var(--pill-gap)));
+  min-height: 4.5rem;
+  padding: .45rem var(--pill-pad);
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 18px;
+  background-color: color-mix(in srgb, var(--paper) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -18px #0000008c;
+}
+.masthead-float.is-pill .wordmark { font-size: 2.6rem; }
+.masthead-float.is-pill .launch-date { display: none; }
+@media (min-width: 46rem) {
+  [data-theme="dark"] .masthead-float.is-pill :is(nav, .nav-waitlist, .theme-toggle) { color: var(--ink); }
+}
+section[id] { scroll-margin-top: 6.5rem; }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 .7rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.menu-toggle span { height: 2px; border-radius: 1px; background: currentColor; transition: transform .25s, opacity .2s; }
+.menu-open .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-open .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu-locked { overflow: hidden; }
+
+@media (max-width: 45.999rem) {
+  .masthead-float, .masthead-float.is-pill { padding-top: var(--pill-gap); }
+  .masthead-float .masthead-inner, .masthead-float.is-pill .masthead-inner {
+    --pill-pad: 1rem;
+    grid-template-columns: 1fr auto auto;
+    grid-template-rows: auto;
+    gap: 0 .6rem;
+    width: calc(100% - 2 * var(--pill-gap));
+    min-height: 4.25rem;
+    padding: .55rem .6rem .55rem var(--pill-pad);
+    border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+    border-radius: 18px;
+    background-color: color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px -18px #0000008c;
+    transition: max-height .5s cubic-bezier(.2, .7, .2, 1), background-color .3s;
+  }
+  .masthead-float.has-menu .masthead-inner { max-height: 4.25rem; overflow: hidden; }
+  .masthead-float .wordmark, .masthead-float.is-pill .wordmark { font-size: 2.2rem; }
+  .masthead-float .masthead-signature { gap: .7rem; }
+  .masthead-float .launch-date { display: none; }
+  .masthead-float .theme-toggle { grid-area: 1 / 2; margin: 0; }
+  .masthead-float .menu-toggle:not([hidden]) { display: flex; grid-area: 1 / 3; }
+  .masthead-float.has-menu nav, .masthead-float.has-menu .nav-waitlist {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(1rem);
+    transition: opacity .3s, transform .3s, visibility 0s .3s;
+  }
+  .masthead-float.has-menu.menu-open .masthead-inner {
+    grid-template-rows: auto 1fr 1fr;
+    max-height: calc(100dvh - 2 * var(--pill-gap));
+    height: calc(100dvh - 2 * var(--pill-gap));
+    background-color: var(--paper);
+  }
+  .masthead-float.menu-open nav {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: end;
+    flex-direction: column;
+    gap: .2rem;
+  }
+  .masthead-float.menu-open nav a {
+    padding-block: .35rem;
+    font: 400 clamp(2.6rem, 12vw, 3.4rem)/1.05 var(--display);
+    text-transform: uppercase;
+  }
+  .masthead-float.menu-open .nav-waitlist {
+    grid-area: 3 / 1 / 4 / -1;
+    align-self: start;
+    justify-self: center;
+    margin-top: 1.75rem;
+    padding: .9rem 1.6rem;
+    border-radius: 14px;
+    color: var(--on-ink);
+    background: var(--ink);
+    text-decoration: none;
+  }
+  .masthead-float.menu-open :is(nav, .nav-waitlist) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .35s .15s, transform .35s .15s, visibility 0s;
+  }
+  .masthead-float + main .cover-copy { padding-top: calc(4.25rem + clamp(.6rem, 1.6vw, 1rem) + clamp(1.5rem, 6vw, 2.5rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead-float, .masthead-float *, .masthead-float .masthead-inner { transition: none !important; }
 }

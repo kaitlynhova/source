@@ -11,6 +11,8 @@
     const control = figure.querySelector(".network-play");
     const svgElement = tag => document.createElementNS("http://www.w3.org/2000/svg", tag);
     const beat = 1950;
+    // Phones lay the thread down the middle; each source wires straight to its own stop.
+    const spine = matchMedia("(max-width: 40.625rem)");
     const sources = [...figure.querySelectorAll(".source-key > div")].map((entry, index, entries) => {
       const name = entry.querySelector("dt").textContent;
       const aspect = entry.querySelector("dd").textContent;
@@ -57,12 +59,15 @@
       wires.setAttribute("viewBox", [0, 0, bounds.width, bounds.height].join(" "));
       sources.forEach(source => {
         const r = source.button.getBoundingClientRect();
-        const x = r.right - bounds.left;
-        const y = r.top + r.height / 2 - bounds.top;
-        const dx = junction.x - x;
-        source.wire.setAttribute("d", `M ${x} ${y} C ${x + dx * .5} ${y}, ${junction.x - dx * .37} ${junction.y}, ${junction.x} ${junction.y}`);
-        source.length = source.wire.getTotalLength();
         source.destination = here(source.slot);
+        source.junction = spine.matches ? source.destination : junction;
+        const end = source.junction;
+        const x = (r.left + r.right) / 2 < end.x ? r.right - bounds.left : r.left - bounds.left;
+        const y = r.top + r.height / 2 - bounds.top;
+        const dx = end.x - x;
+        const bend = spine.matches ? .5 : .37;
+        source.wire.setAttribute("d", `M ${x} ${y} C ${x + dx * .5} ${y}, ${end.x - dx * bend} ${end.y}, ${end.x} ${end.y}`);
+        source.length = source.wire.getTotalLength();
       });
       paint();
     }
@@ -93,8 +98,8 @@
         const along = clamp((progress - .52) / .24);
         const point = progress < .52
           ? source.wire.getPointAtLength(source.length * clamp(progress / .52))
-          : { x: junction.x + (source.destination.x - junction.x) * along,
-              y: junction.y + (source.destination.y - junction.y) * along };
+          : { x: source.junction.x + (source.destination.x - source.junction.x) * along,
+              y: source.junction.y + (source.destination.y - source.junction.y) * along };
         packet.setAttribute("cx", point.x);
         packet.setAttribute("cy", point.y);
       }

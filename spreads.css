@@ -495,18 +495,33 @@ main > section.process { padding-inline: 0; }
   .step-copy p { max-width: 43ch; }
 }
 @media (max-width: 40.625rem) {
-  .network-ready .source-key { width: 69%; }
-  .source-key button { padding-inline: .8rem; }
-  .network-ready .thread-output { left: 85%; right: auto; top: 16%; width: var(--wire-width); height: 72%; transform: translateX(-50%); }
+  /* Phones: the single thread runs down the middle and sources alternate either side,
+     each wired straight to its own stop on the thread. */
+  .network-map { --wire-width: max(4px, calc(var(--ribbon-width) / 3)); padding: 4.25rem 0 1rem; }
+  .network-ready .source-key { width: 100%; gap: .9rem; }
+  .network-ready .source-key > div:nth-child(n) { padding: 0; justify-content: flex-start; }
+  .network-ready .source-key > div:nth-child(even) { justify-content: flex-end; }
+  .network-ready .source-key dt { max-width: calc(50% - 1.6rem); }
+  .source-key button { padding-inline: .7rem; text-align: left; text-wrap: balance; }
+  .network-ready .thread-output { left: 50%; right: auto; top: 3rem; bottom: .5rem; width: var(--wire-width); height: auto; transform: translateX(-50%); }
   .hub, .thread-track i { top: 0; left: 50%; }
-  .thread-track i { top: var(--position); }
+  .thread-track i {
+    top: var(--position);
+    width: .7rem;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+  }
+  .thread-track i.received { background: var(--ink); }
+  .thread-track i.current { width: .95rem; }
+  .hub { width: 1rem; }
   .thread-label {
     top: auto;
-    bottom: calc(100% + .8rem);
-    right: -1.5rem;
-    width: 5.8rem;
-    text-align: center;
-    font-size: 1.125rem;
+    bottom: calc(100% + .6rem);
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 1.25rem;
   }
   .aspect-tag { display: none; }
   .network figcaption { min-height: 4.5rem; align-items: center; }
